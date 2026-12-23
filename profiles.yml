@@ -1,0 +1,16 @@
+usgs:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: quakes.duckdb
+      schema: usgs_mart
+      threads: 2
+    bigquery:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT', 'configure-gcp-project') }}"
+      dataset: usgs_mart
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      threads: 2
+      maximum_bytes_billed: 1000000000

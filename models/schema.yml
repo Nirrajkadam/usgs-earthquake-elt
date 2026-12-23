@@ -1,0 +1,33 @@
+version: 2
+sources:
+  - name: feed
+    schema: usgs_raw
+    tables:
+      - name: observations
+models:
+  - name: event_revisions
+    description: One row per USGS event ID and update timestamp.
+    columns:
+      - name: revision_id
+        data_tests: [not_null, unique]
+      - name: event_id
+        data_tests: [not_null]
+      - name: updated_ms
+        data_tests: [not_null]
+  - name: latest_events
+    description: Latest observed revision per event.
+    columns:
+      - name: event_id
+        data_tests: [not_null, unique]
+      - name: event_date
+        data_tests: [not_null]
+      - name: revision_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('event_revisions')
+                field: revision_id
+  - name: daily_activity
+    columns:
+      - name: event_date
+        data_tests: [not_null]
