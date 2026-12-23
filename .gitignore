@@ -1,0 +1,15 @@
+.venv*/
+.env*
+*.duckdb*
+*.wal
+*.log
+.dlt/
+logs/
+target/
+dbt_packages/
+.user.yml
+__pycache__/
+*.pyc
+*.pem
+*credentials*.json
+*service-account*.json

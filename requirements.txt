@@ -1,0 +1,5 @@
+dlt[duckdb,bigquery]==1.34.0
+dbt-core==1.11.17
+dbt-duckdb==1.10.1
+dbt-bigquery==1.10.3
+duckdb==2.0.1
